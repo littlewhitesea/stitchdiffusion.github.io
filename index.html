@@ -1,40 +1,40 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
+
+  <!-- Meta tags for social media banners -->
   <meta name="description" content="DESCRIPTION META TAG">
   <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
   <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
   <meta property="og:url" content="URL OF THE WEBSITE"/>
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/image/your_banner_image.png" />
+
+  <meta property="og:image" content="static/image/your_banner_image.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
 
-
   <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
   <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
   <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
+
   <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-
   <title>StitchDiffusion</title>
+
   <!-- <link rel="icon" type="image/x-icon" href="static/images/favicon.ico"> -->
+
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-  rel="stylesheet">
+        rel="stylesheet">
 
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -43,270 +43,638 @@
   <script src="static/js/bulma-carousel.min.js"></script>
   <script src="static/js/bulma-slider.min.js"></script>
   <script src="static/js/index.js"></script>
+
+
+  <!-- ========================================== -->
+  <!-- More Works CSS                             -->
+  <!-- ========================================== -->
+
+  <style>
+    .stitch-works {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 60px;
+      margin: 0 auto -38px;
+      width: min(93%, 1170px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+
+    .stitch-works details {
+      position: relative;
+      pointer-events: auto;
+      font: 500 .9rem/1.65 Inter, 'Noto Sans', Arial, sans-serif;
+    }
+
+    .stitch-works summary {
+      display: flex;
+      align-items: center;
+      gap: .42rem;
+      padding: 0 .75rem;
+      min-height: 44px;
+      margin-right: -.75rem;
+      list-style: none;
+      background: #fff;
+      border-radius: 10px;
+      color: #344256;
+      cursor: pointer;
+    }
+
+    .stitch-works summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .stitch-works summary:hover,
+    .stitch-works details[open] summary {
+      color: #235cc6;
+    }
+
+    .stitch-works summary svg {
+      width: 1rem;
+      height: 1.18em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .stitch-works details[open] summary svg:last-child {
+      transform: rotate(180deg);
+    }
+
+    .stitch-works-list {
+      position: absolute;
+      top: calc(100% + 2px);
+      right: 0;
+      width: min(15.75rem, 91vw);
+      max-height: calc(100vh - 72px);
+      max-height: calc(100dvh - 72px);
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid #dfe5ef;
+      border-radius: 12px;
+      padding: .45rem;
+      box-shadow: 0 8px 28px #1d35531a;
+    }
+
+    .stitch-works-list a {
+      display: block;
+      padding: .65rem .85rem;
+      border-radius: 7px;
+      font-weight: 600;
+      color: #235cc6;
+      text-decoration: none;
+    }
+
+    .stitch-works-list a:hover,
+    .stitch-works-list a:focus-visible {
+      background: #f6f8fc;
+    }
+
+    .stitch-works-list small {
+      display: block;
+      color: #56667d;
+      font-size: .82rem;
+      font-weight: 400;
+    }
+
+    .stitch-works :focus-visible {
+      outline: 2px solid #538dff;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 760px) {
+      .stitch-works {
+        height: 54px;
+        margin-bottom: -36px;
+      }
+
+      .stitch-works summary {
+        margin-right: 0;
+        padding: 0 .4rem;
+      }
+    }
+  </style>
+
 </head>
+
+
 <body>
 
+  <!-- ========================================== -->
+  <!-- More Works Dropdown                        -->
+  <!-- ========================================== -->
+
+  <nav class="stitch-works" aria-label="Related research">
+
+    <details>
+
+      <summary>
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.4"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.4"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.4"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.4"/>
+        </svg>
+
+        More Works
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+
+      </summary>
+
+      <div class="stitch-works-list">
+
+        <a href="https://littlewhitesea.github.io/360FST.github.io/">
+          360FST
+          <small>Stylized panorama generation</small>
+        </a>
+
+        <a href="https://littlewhitesea.github.io/360Semantics.github.io/">
+          360Semantics
+          <small>Panoramic semantics in CLIP</small>
+        </a>
+
+        <a href="https://littlewhitesea.github.io/360PanT.github.io/">
+          360PanT
+          <small>Panorama translation</small>
+        </a>
+
+      </div>
+
+    </details>
+
+  </nav>
+
+
+  <!-- More Works JavaScript -->
+
+  <script>
+    (() => {
+      const works = document.querySelector('.stitch-works details');
+
+      // Close the dropdown when clicking outside
+      document.addEventListener('click', event => {
+        if (
+          !works.contains(event.target) ||
+          event.target.closest('.stitch-works-list a')
+        ) {
+          works.open = false;
+        }
+      });
+
+      // Close the dropdown with the Escape key
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && works.open) {
+          works.open = false;
+          works.querySelector('summary').focus();
+        }
+      });
+
+      // Close the dropdown when focus moves outside
+      document.addEventListener('focusin', event => {
+        if (!works.contains(event.target)) {
+          works.open = false;
+        }
+      });
+    })();
+  </script>
+
+  <!-- End More Works -->
+
+
+  <!-- ========================================== -->
+  <!-- Paper Title and Authors                    -->
+  <!-- ========================================== -->
 
   <section class="hero">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Customizing 360-Degree Panoramas through Text-to-Image Diffusion Models</h1>
+
+            <h1 class="title is-1 publication-title">
+              Customizing 360-Degree Panoramas through Text-to-Image Diffusion Models
+            </h1>
+
             <div class="is-size-5 publication-authors">
+
               <!-- Paper authors -->
+
               <span class="author-block">
-                <a href="https://littlewhitesea.github.io/" target="_blank">Hai Wang</a><sup>1</sup>,</span>
-                <span class="author-block">
-                  <a href="https://xiaoyux1ang.github.io/" target="_blank">Xiaoyu Xiang</a><sup>2</sup>,</span>
-                  <span class="author-block">
-                    <a href="https://ychfan.github.io/" target="_blank">Yuchen Fan</a><sup>2</sup>,</span>
-                    <span class="author-block">
-                      <a href="https://www.homepages.ucl.ac.uk/~ucakjxu/" target="_blank">Jing-Hao Xue</a><sup>1</sup>
-                    </span>
-                    </div>
+                <a href="https://littlewhitesea.github.io/"
+                   target="_blank">Hai Wang</a><sup>1</sup>,
+              </span>
 
-                  <div class="is-size-5 publication-authors">
-                    <span class="author-block"><sup>1</sup>University College London, <sup>2</sup>Meta Reality Labs</span>
-                    <!-- <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span> -->
-                  </div>
+              <span class="author-block">
+                <a href="https://xiaoyux1ang.github.io/"
+                   target="_blank">Xiaoyu Xiang</a><sup>2</sup>,
+              </span>
 
-                  <div class="is-size-5 publication-authors">
-                    <span class="author-block">WACV 2024</span>
-                  </div>
+              <span class="author-block">
+                <a href="https://ychfan.github.io/"
+                   target="_blank">Yuchen Fan</a><sup>2</sup>,
+              </span>
 
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- Arxiv PDF link -->
-                      <span class="link-block">
-                        <a href="https://arxiv.org/pdf/2310.18840.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
+              <span class="author-block">
+                <a href="https://www.homepages.ucl.ac.uk/~ucakjxu/"
+                   target="_blank">Jing-Hao Xue</a><sup>1</sup>
+              </span>
 
-                  <!-- Supplementary PDF link
-                    <span class="link-block">
-                      <a href="static/pdfs/supplementary_material.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span>-->
+            </div>
 
 
-                  <!-- Github link -->
-                  <span class="link-block">
-                    <a href="https://github.com/littlewhitesea/StitchDiffusion" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
+            <!-- Affiliations -->
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <sup>1</sup>University College London,
+                <sup>2</sup>Meta Reality Labs
+              </span>
+            </div>
+
+
+            <!-- Conference -->
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                WACV 2024
+              </span>
+            </div>
+
+
+            <!-- Publication Links -->
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+
+                <!-- Paper PDF link -->
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2310.18840.pdf"
+                     target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+
                     <span class="icon">
-                      <i class="fab fa-github"></i>
+                      <i class="fas fa-file-pdf"></i>
                     </span>
-                    <span>Code</span>
+
+                    <span>Paper</span>
+
                   </a>
                 </span>
 
-                <!-- ArXiv abstract Link -->
+
+                <!-- Supplementary PDF link
+
                 <span class="link-block">
-                  <a href="https://arxiv.org/abs/2310.18840" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span> 
+                  <a href="static/pdfs/supplementary_material.pdf"
+                     target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+
+                    <span>Supplementary</span>
+
+                  </a>
+                </span>
+
+                -->
+
+
+                <!-- GitHub link -->
+
+                <span class="link-block">
+                  <a href="https://github.com/littlewhitesea/StitchDiffusion"
+                     target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+
+                    <span>Code</span>
+
+                  </a>
+                </span>
+
+
+                <!-- arXiv abstract link -->
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2310.18840"
+                     target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+
+                    <span>arXiv</span>
+
+                  </a>
+                </span>
+
+              </div>
             </div>
+
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- End Paper Title and Authors -->
 
 
-<!-- Teaser video
-<section class="hero teaser">
-  <div class="container is-max-desktop">
+  <!-- ========================================== -->
+  <!-- Paper Abstract                             -->
+  <!-- ========================================== -->
+
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+
+          <h2 class="title is-3">
+            Abstract
+          </h2>
+
+          <div class="content has-text-justified">
+
+            <p>
+              Personalized text-to-image (T2I) synthesis based on diffusion models has attracted significant attention in recent research. However, existing methods primarily concentrate on customizing subjects or styles, neglecting the exploration of global geometry. In this study, we propose an approach that focuses on the customization of 360-degree panoramas, which inherently possess global geometric properties, using a T2I diffusion model. To achieve this, we curate a paired image-text dataset specifically designed for the task and subsequently employ it to fine-tune a pre-trained T2I diffusion model with LoRA. Nevertheless, the fine-tuned model alone does not ensure the continuity between the leftmost and rightmost sides of the synthesized images, a crucial characteristic of 360-degree panoramas. To address this issue, we propose a method called StitchDiffusion. Specifically, we perform pre-denoising operations twice at each time step of the denoising process on the stitch block consisting of the leftmost and rightmost image regions. Furthermore, a global cropping is adopted to synthesize seamless 360-degree panoramas. Experimental results demonstrate the effectiveness of our customized model combined with the proposed StitchDiffusion in generating high-quality 360-degree panoramic images. Moreover, our customized model exhibits exceptional generalization ability in producing scenes unseen in the fine-tuning dataset.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- End Paper Abstract -->
+
+
+  <!-- ========================================== -->
+  <!-- Synthesized 360-degree Panoramas           -->
+  <!-- ========================================== -->
+
+  <section class="hero is-small">
     <div class="hero-body">
-      <video poster="" id="tree" autoplay controls muted loop height="100%">
-        <!-- Your video here
-        <source src="static/videos/banner_video.mp4"
-        type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        Aliquam vitae elit ullamcorper tellus egestas pellentesque. Ut lacus tellus, maximus vel lectus at, placerat pretium mi. Maecenas dignissim tincidunt vestibulum. Sed consequat hendrerit nisl ut maximus. 
-      </h2>
-    </div>
-  </div>
-</section>
-End teaser video-->
+      <div class="container">
 
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Personalized text-to-image (T2I) synthesis based on diffusion models has attracted significant attention in recent research. However, existing methods primarily concentrate on customizing subjects or styles, neglecting the exploration of global geometry. In this study, we propose an approach that focuses on the customization of 360-degree panoramas, which inherently possess global geometric properties, using a T2I diffusion model. To achieve this, we curate a paired image-text dataset specifically designed for the task and subsequently employ it to fine-tune a pre-trained T2I diffusion model with LoRA. Nevertheless, the fine-tuned model alone does not ensure the continuity between the leftmost and rightmost sides of the synthesized images, a crucial characteristic of 360-degree panoramas. To address this issue, we propose a method called StitchDiffusion. Specifically, we perform pre-denoising operations twice at each time step of the denoising process on the stitch block consisting of the leftmost and rightmost image regions. Furthermore, a global cropping is adopted to synthesize seamless 360-degree panoramas. Experimental results demonstrate the effectiveness of our customized model combined with the proposed StitchDiffusion in generating high-quality 360-degree panoramic images. Moreover, our customized model exhibits exceptional generalization ability in producing scenes unseen in the fine-tuning dataset.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End paper abstract -->
-
-
-<!-- Image carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title has-text-centered">Synthesized 360-degree Panoramas with Given Text Prompts</h2>
-      <p class="content has-text-centered">
-        To easily recognize the continuity or discontinuity between the leftmost and rightmost sides of the generated image, we copy the leftmost area indicated by the red dashed box and paste it onto the rightmost side of the image.
-      </p>
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/g1.png" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-          360-degree panoramic image, futuristic hyper-realistic environment, Epic concept art
+        <h2 class="title has-text-centered">
+          Synthesized 360-degree Panoramas with Given Text Prompts
         </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/g2.png" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-          360-degree panoramic image, cyberpunk city in a foggy night, science fiction industrial hard science concept art
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/g3.png" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-         360-degree panoramic image, japanese anime style downtown city street, afternoon
-       </h2>
-     </div>
-  </div>
-</div>
-</div>
-</section>
-<!-- End image carousel -->
 
-<!-- Methodology -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Method</h2>
-        <div class="column is-centered has-text-centered">
-          <img src="static/images/method.png" alt="MY ALT TEXT"/>         
-        </div>
         <p class="content has-text-centered">
-          Overview of our proposed <em>StitchDiffusion</em> for generating 360-degree panoramas. (a) At each time step \(t\) of the denoising process, the \(H\times{W}\) stitch block undergoes pre-denoising operations twice, which is constituted by the leftmost (\(H\times{\frac{W}{2}}\)) and rightmost (\(H\times{\frac{W}{2}}\)) regions of the image \(J_t\). Here, the value of \(W\) is twice that of \(H\). (b) The global cropping denoted by the <span style="color:blue;">blue dashed box</span> of the final clear result \(J_0\) is taken to achieve the 360-degree panorama \(J_{syn}\). Note that if image \(J_0\) (\(H\times4H\)) is divided horizontally along the middle into two equal parts, then the left half (\(H\times2H\)) of \(J_0\) is identical to the right half (\(H\times2H\)) of \(J_0\), which could ensure the continuity between the leftmost and rightmost sides of the \(J_{syn}\) obtained from global cropping.
+          To easily recognize the continuity or discontinuity between the leftmost and rightmost sides of the generated image, we copy the leftmost area indicated by the red dashed box and paste it onto the rightmost side of the image.
         </p>
+
+
+        <div id="results-carousel"
+             class="carousel results-carousel">
+
+          <!-- Example 1 -->
+
+          <div class="item">
+
+            <img src="static/images/g1.png"
+                 alt="MY ALT TEXT"/>
+
+            <h2 class="subtitle has-text-centered">
+              360-degree panoramic image, futuristic hyper-realistic environment, Epic concept art
+            </h2>
+
+          </div>
+
+
+          <!-- Example 2 -->
+
+          <div class="item">
+
+            <img src="static/images/g2.png"
+                 alt="MY ALT TEXT"/>
+
+            <h2 class="subtitle has-text-centered">
+              360-degree panoramic image, cyberpunk city in a foggy night, science fiction industrial hard science concept art
+            </h2>
+
+          </div>
+
+
+          <!-- Example 3 -->
+
+          <div class="item">
+
+            <img src="static/images/g3.png"
+                 alt="MY ALT TEXT"/>
+
+            <h2 class="subtitle has-text-centered">
+              360-degree panoramic image, japanese anime style downtown city street, afternoon
+            </h2>
+
+          </div>
+
+        </div>
+
       </div>
     </div>
-  </div>
-</section>
-<!-- End methodology -->
+  </section>
 
-<!-- Image carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title has-text-centered">Visual Comparison</h2>
-      <p class="content has-text-centered">
-        Text Prompt: 360-degree panoramic image, steampunk architecture, futuristic
-      </p>
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/c3.png" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-          Our Method
-        </h2>
+  <!-- End Image Carousel -->
+
+
+  <!-- ========================================== -->
+  <!-- Methodology                                -->
+  <!-- ========================================== -->
+
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+
+          <h2 class="title is-3">
+            Method
+          </h2>
+
+          <div class="column is-centered has-text-centered">
+
+            <img src="static/images/method.png"
+                 alt="MY ALT TEXT"/>
+
+          </div>
+
+          <p class="content has-text-centered">
+            Overview of our proposed <em>StitchDiffusion</em> for generating 360-degree panoramas. (a) At each time step \(t\) of the denoising process, the \(H\times{W}\) stitch block undergoes pre-denoising operations twice, which is constituted by the leftmost (\(H\times{\frac{W}{2}}\)) and rightmost (\(H\times{\frac{W}{2}}\)) regions of the image \(J_t\). Here, the value of \(W\) is twice that of \(H\). (b) The global cropping denoted by the <span style="color:blue;">blue dashed box</span> of the final clear result \(J_0\) is taken to achieve the 360-degree panorama \(J_{syn}\). Note that if image \(J_0\) (\(H\times4H\)) is divided horizontally along the middle into two equal parts, then the left half (\(H\times2H\)) of \(J_0\) is identical to the right half (\(H\times2H\)) of \(J_0\), which could ensure the continuity between the leftmost and rightmost sides of the \(J_{syn}\) obtained from global cropping.
+          </p>
+
+        </div>
       </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/c1.png" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-          MultiDiffusion+Latent Diffusion
+    </div>
+  </section>
+
+  <!-- End Methodology -->
+
+
+  <!-- ========================================== -->
+  <!-- Visual Comparison                          -->
+  <!-- ========================================== -->
+
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+
+        <h2 class="title has-text-centered">
+          Visual Comparison
         </h2>
+
+        <p class="content has-text-centered">
+          Text Prompt: 360-degree panoramic image, steampunk architecture, futuristic
+        </p>
+
+
+        <div id="results-carousel"
+             class="carousel results-carousel">
+
+          <!-- Our Method -->
+
+          <div class="item">
+
+            <img src="static/images/c3.png"
+                 alt="MY ALT TEXT"/>
+
+            <h2 class="subtitle has-text-centered">
+              Our Method
+            </h2>
+
+          </div>
+
+
+          <!-- MultiDiffusion + Latent Diffusion -->
+
+          <div class="item">
+
+            <img src="static/images/c1.png"
+                 alt="MY ALT TEXT"/>
+
+            <h2 class="subtitle has-text-centered">
+              MultiDiffusion+Latent Diffusion
+            </h2>
+
+          </div>
+
+
+          <!-- Text2Light -->
+
+          <div class="item">
+
+            <img src="static/images/c2.png"
+                 alt="MY ALT TEXT"/>
+
+            <h2 class="subtitle has-text-centered">
+              Text2Light
+            </h2>
+
+          </div>
+
+        </div>
+
       </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/c2.png" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-         Text2Light
-       </h2>
-     </div>
-  </div>
-</div>
-</div>
-</section>
-<!-- End image carousel -->
+    </div>
+  </section>
+
+  <!-- End Image Carousel -->
 
 
-<!--BibTex citation -->
+  <!-- ========================================== -->
+  <!-- BibTeX Citation                            -->
+  <!-- ========================================== -->
+
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code> @inproceedings{wang2024customizing,
+
+      <h2 class="title">
+        BibTeX
+      </h2>
+
+      <pre><code>@inproceedings{wang2024customizing,
   title={Customizing 360-Degree Panoramas through Text-to-Image Diffusion Models},
   author={Wang, Hai and Xiang, Xiaoyu and Fan, Yuchen and Xue, Jing-Hao},
   booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision},
   pages={4933--4943},
   year={2024}
-}
-</code></pre>
-    </div>
-</section>
-<!-- End BibTex citation -->
+}</code></pre>
 
+    </div>
+  </section>
+
+  <!-- End BibTeX Citation -->
+
+
+  <!-- ========================================== -->
+  <!-- Footer                                     -->
+  <!-- ========================================== -->
 
   <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
 
-          <p>
-            This page was modified from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>.
-            <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-            <br> This research was done by Hai Wang in University College London. The code and released models are owned by Hai Wang.
-          </p>
+            <p>
+              This page was modified from the
+              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+                 target="_blank">
+                Academic Project Page Template</a>.
 
+              <br>
+
+              This website is licensed under a
+              <a rel="license"
+                 href="http://creativecommons.org/licenses/by-sa/4.0/"
+                 target="_blank">
+                Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+
+              <br>
+
+              This research was done by Hai Wang in University College London.
+              The code and released models are owned by Hai Wang.
+            </p>
+
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</footer>
+  </footer>
 
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+  <!-- End Footer -->
 
-    <!-- End of Statcounter Code -->
+
+  <!-- ========================================== -->
+  <!-- MathJax                                    -->
+  <!-- ========================================== -->
 
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
   <script>
     MathJax = {
       tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)'], ['\(','\)']], 
-        displayMath: [['$$','$$'], ['\\[','\\]']]
+        inlineMath: [['$', '$'], ['\\(', '\\)'], ['\(', '\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
       }
     };
   </script>
 
-  </body>
-  </html>
+</body>
+</html>
